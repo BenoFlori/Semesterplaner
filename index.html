@@ -695,6 +695,7 @@ header .btn > canvas.snowcap { position: absolute; left: -4px; top: -26px; point
       <button type="button" class="btn ghost" id="calbtn" aria-expanded="false" aria-controls="calpanel">📅 Kalender</button>
       <button type="button" class="btn ghost" id="themebtn" aria-label="Dunkles Design einschalten" title="Hell / Dunkel umschalten">🌙</button>
       <button type="button" class="btn ghost" id="snowbtn" aria-expanded="false" aria-controls="snowpanel" title="Schnee einstellen">❄️</button>
+      <button type="button" class="btn ghost" id="adventbtn" aria-expanded="false" aria-controls="adventpanel" hidden>🎄 Advent</button>
       <button type="button" class="btn ghost" id="travelbtn" aria-expanded="false" aria-controls="travelpanel">🚗 Anfahrt <span class="pill">aus</span></button>
     </div>
   </header>
@@ -727,6 +728,12 @@ header .btn > canvas.snowcap { position: absolute; left: -4px; top: -26px; point
     </div>
     <div class="ctl"><button type="button" class="btn ghost" id="snowShake">Schnee abschütteln</button></div>
     <p class="note">Der Schnee bleibt auf den Kästen liegen und wird mit der Zeit immer mehr. Fahr mit der Maus (oder dem Finger) drüber, dann stäubt er weg. Mit den Werkzeugen oben kannst du schaufeln, Schneebälle werfen und Schneemänner bauen.</p>
+  </section>
+
+  <section class="panel adv" id="adventpanel" hidden aria-labelledby="advcap">
+    <span class="cap" id="advcap">Adventskalender</span>
+    <p class="adv-msg" id="advmsg" aria-live="polite"></p>
+    <div class="adv-grid" id="advgrid"></div>
   </section>
 
   <section class="panel cal" id="calpanel" hidden aria-labelledby="calcap">
@@ -3681,6 +3688,127 @@ html.sdt-man, html.sdt-man *:not(.snowdock *):not(#snowpanel *) { cursor: cell !
       }
     }
   });
+})();
+</script>
+<!-- Adventskalender: jeden Tag im Dezember (Zeit in Deutschland) lässt sich ein neues Türchen öffnen.
+     Bilder liegen in advent/01.webp … 24.webp, das Bonus-Türchen (25.12.) ist advent/bonus.webp.
+     Welche Türchen schon offen sind, merkt sich das Gerät. -->
+<style>
+.adv { position: relative; }
+.adv-msg { margin: 6px 0 12px; font-size: 0.9rem; color: var(--muted); min-height: 1.3em; }
+.adv-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; max-width: 620px; perspective: 900px; }
+.adv-d { position: relative; aspect-ratio: 1; border: 0; padding: 0; background: #0f2a1d; border-radius: 10px; overflow: hidden; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.adv-d img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.adv-lid { position: absolute; inset: 0; transform-origin: left center; transition: transform 700ms cubic-bezier(.3,.7,.3,1), opacity 700ms ease; backface-visibility: hidden;
+  display: grid; place-items: center; border-radius: 10px; color: #fff; font: 700 clamp(1rem, 4.5vw, 1.7rem)/1 Georgia, "Times New Roman", serif;
+  background: radial-gradient(circle at 30% 25%, rgb(255 255 255 / 0.14), transparent 55%), linear-gradient(135deg, #a3191f, #6e0f14);
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.18), inset 0 0 0 5px rgb(0 0 0 / 0.12); }
+.adv-d:nth-child(even) .adv-lid { background: radial-gradient(circle at 30% 25%, rgb(255 255 255 / 0.14), transparent 55%), linear-gradient(135deg, #1f6a43, #0f3d27); }
+.adv-lid::after { content: ""; position: absolute; right: 9%; top: 50%; width: 6%; aspect-ratio: 1; border-radius: 50%; background: #e8c76a; box-shadow: 0 1px 2px rgb(0 0 0 / 0.4); }
+.adv-d.bonus .adv-lid { background: linear-gradient(135deg, #d8a93a, #8a6114); font-size: clamp(1.1rem, 5vw, 1.9rem); }
+.adv-d.locked .adv-lid { filter: saturate(0.55) brightness(0.85); }
+.adv-d.locked .adv-lid span::after { content: " 🔒"; font-size: 0.45em; vertical-align: middle; }
+.adv-d.today .adv-lid { animation: advglow 1.8s ease-in-out infinite; }
+.adv-d.open .adv-lid { transform: rotateY(-105deg); opacity: 0; pointer-events: none; }
+.adv-d.shake { animation: advshake 380ms ease; }
+@keyframes advglow { 0%, 100% { box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.18), 0 0 0 0 rgb(255 215 100 / 0); } 50% { box-shadow: inset 0 0 0 2px rgb(255 230 150 / 0.9), 0 0 14px 2px rgb(255 215 100 / 0.7); } }
+@keyframes advshake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .adv-lid { transition: none; } .adv-d.today .adv-lid, .adv-d.shake { animation: none; } }
+.adv-big { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgb(0 0 0 / 0.78); cursor: zoom-out; animation: a2fade 200ms ease both; }
+.adv-big img { max-width: min(92vw, 560px); max-height: 82vh; border-radius: 14px; box-shadow: 0 20px 60px rgb(0 0 0 / 0.6); }
+.adv-big p { margin: 10px 0 0; color: #fff; text-align: center; font-weight: 600; }
+.adv-big > div { display: flex; flex-direction: column; align-items: center; }
+</style>
+<script>
+(() => {
+  const YEAR = 2026, KEY = "semesterplaner.advent.v1";
+  const btn = document.getElementById("adventbtn"), panel = document.getElementById("adventpanel");
+  const grid = document.getElementById("advgrid"), msg = document.getElementById("advmsg");
+  if (!btn || !panel) return;
+  // Heutiges Datum in Deutschland als "JJJJ-MM-TT" (egal wo das Gerät gerade ist)
+  const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  const dayStr = (n) => `${YEAR}-12-${String(n).padStart(2, "0")}`;
+  const unlocked = (n) => today() >= dayStr(n);
+  // Kalender-typisch durcheinander, das Bonus-Türchen (25) in der Mitte
+  const ORDER = [7, 15, 2, 21, 11, 18, 4, 13, 24, 9, 1, 20, 25, 6, 16, 12, 23, 8, 3, 19, 22, 10, 17, 5, 14];
+  let opened = new Set();
+  try { opened = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...opened])); } catch {} };
+  const src = (n) => n === 25 ? "advent/bonus.webp" : `advent/${String(n).padStart(2, "0")}.webp`;
+
+  // Knopf nur rund um die Adventszeit zeigen (25.11. bis 6.1.)
+  const t = today();
+  if (t < `${YEAR}-11-25` || t > `${YEAR + 1}-01-06`) return;
+  btn.hidden = false;
+
+  function info() {
+    const t = today();
+    if (t < dayStr(1)) {
+      const d = Math.round((Date.parse(dayStr(1)) - Date.parse(t)) / 864e5);
+      msg.textContent = d === 1 ? "Morgen geht's los! Dann kannst du das erste Türchen öffnen 🎄" : `Noch ${d} Tage, dann geht's los 🎄`;
+    } else if (t <= dayStr(24)) {
+      const n = Number(t.slice(8));
+      msg.textContent = opened.has(n) ? `Heute ist der ${n}. Dezember. Türchen ${n} ist schon offen, morgen gibt's das nächste ✨` : `Heute ist der ${n}. Dezember. Türchen ${n} wartet auf dich 🎁`;
+    } else if (t === dayStr(25)) {
+      msg.textContent = opened.has(25) ? "Frohe Weihnachten! 🎄" : "Frohe Weihnachten! Heute gibt's noch ein Bonus-Türchen ⭐";
+    } else msg.textContent = "Frohe Weihnachten! Alle Türchen sind offen 🎄";
+  }
+
+  function render() {
+    grid.textContent = "";
+    for (const n of ORDER) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "adv-d"; b.dataset.n = n;
+      if (n === 25) b.classList.add("bonus");
+      const ok = unlocked(n);
+      if (!ok) b.classList.add("locked");
+      if (ok && opened.has(n)) b.classList.add("open");
+      if (today() === dayStr(n) && !opened.has(n)) b.classList.add("today");
+      const label = n === 25 ? "⭐" : String(n);
+      b.setAttribute("aria-label", n === 25 ? "Bonus-Türchen, 25. Dezember" : `Türchen ${n}`);
+      if (ok) { const img = document.createElement("img"); img.alt = ""; img.loading = "lazy"; img.src = src(n); b.appendChild(img); }
+      const lid = document.createElement("span"); lid.className = "adv-lid";
+      const sp = document.createElement("span"); sp.textContent = label; lid.appendChild(sp);
+      b.appendChild(lid);
+      grid.appendChild(b);
+    }
+    info();
+  }
+
+  function big(n) {
+    const v = document.createElement("div"); v.className = "adv-big"; v.setAttribute("role", "dialog"); v.setAttribute("aria-label", "Bild groß");
+    const w = document.createElement("div");
+    const img = document.createElement("img"); img.src = src(n); img.alt = n === 25 ? "Bonus-Bild" : `Bild hinter Türchen ${n}`;
+    const p = document.createElement("p"); p.textContent = n === 25 ? "⭐ Bonus: Frohe Weihnachten!" : `${n}. Dezember`;
+    w.append(img, p); v.appendChild(w);
+    const close = () => { v.remove(); document.removeEventListener("keydown", esc); };
+    const esc = (e) => { if (e.key === "Escape") close(); };
+    v.addEventListener("click", close); document.addEventListener("keydown", esc);
+    document.body.appendChild(v);
+  }
+
+  grid.addEventListener("click", (e) => {
+    const b = e.target.closest(".adv-d"); if (!b) return;
+    const n = Number(b.dataset.n);
+    if (!unlocked(n)) {
+      b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+      const d = Math.round((Date.parse(dayStr(n)) - Date.parse(today())) / 864e5);
+      msg.textContent = n === 25 ? "Das Bonus-Türchen gibt's erst an Weihnachten ⭐" : `Nicht schummeln 😄 Türchen ${n} geht erst in ${d === 1 ? "1 Tag" : d + " Tagen"} auf.`;
+      return;
+    }
+    if (b.classList.contains("open")) { big(n); return; }
+    b.classList.add("open"); b.classList.remove("today");
+    opened.add(n); save(); info();
+  });
+
+  btn.addEventListener("click", () => {
+    panel.hidden = !panel.hidden;
+    btn.setAttribute("aria-expanded", String(!panel.hidden));
+    if (!panel.hidden) render();
+  });
+  // Um Mitternacht neu zeichnen, falls die Seite offen bleibt
+  let last = today();
+  setInterval(() => { const t = today(); if (t !== last) { last = t; if (!panel.hidden) render(); } }, 60000);
 })();
 </script>
 </body>

@@ -753,8 +753,10 @@
 <kh_100>15.4</kh_100>
 <zucker_100>11.5</zucker_100>
 <salz_100>0.2</salz_100>
-<co2_einsparung></co2_einsparung>
-<h2o_wert></h2o_wert>
+<co2_wert>122</co2_wert>
+<co2_bewertung></co2_bewertung>
+<co2_einsparung>80.00</co2_einsparung>
+<h2o_wert>1.14</h2o_wert>
 <h2o_bewertung></h2o_bewertung>
 <tierwohl></tierwohl>
 <regenwald></regenwald>

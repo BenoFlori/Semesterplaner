@@ -283,8 +283,10 @@
 <kh_100>17.1</kh_100>
 <zucker_100>5.0</zucker_100>
 <salz_100>1.0</salz_100>
-<co2_einsparung></co2_einsparung>
-<h2o_wert></h2o_wert>
+<co2_wert>1897</co2_wert>
+<co2_bewertung></co2_bewertung>
+<co2_einsparung>44.00</co2_einsparung>
+<h2o_wert>75.28</h2o_wert>
 <h2o_bewertung></h2o_bewertung>
 <tierwohl></tierwohl>
 <regenwald></regenwald>
@@ -725,7 +727,7 @@
 </item>
 <item language='de'>
 <category>Dessert I</category>
-<title>Rote Grütze mit Vanillesauce (25e)</title>
+<title>Panna Cotta mit Rote Grütze (25e)</title>
 <description></description>
 <kennzeichnungen></kennzeichnungen>
 <beilagen></beilagen>
@@ -735,26 +737,24 @@
 <einheit></einheit>
 <color></color>
 <icons>24</icons>
-<kj>568.6</kj>
-<kcal>136.0</kcal>
-<fett>1.8</fett>
-<gesfett>0.3</gesfett>
-<eiweiss>0.9</eiweiss>
-<kh>27.2</kh>
-<zucker>21.7</zucker>
-<salz>0.0</salz>
-<kj_100>379.0</kj_100>
-<kcal_100>91.0</kcal_100>
-<fett_100>1.2</fett_100>
-<gesfett_100>0.2</gesfett_100>
-<eiweiss_100>0.6</eiweiss_100>
-<kh_100>18.2</kh_100>
-<zucker_100>14.5</zucker_100>
-<salz_100>0.0</salz_100>
-<co2_wert>42</co2_wert>
-<co2_bewertung></co2_bewertung>
-<co2_einsparung>68.00</co2_einsparung>
-<h2o_wert>0.28</h2o_wert>
+<kj>756.1</kj>
+<kcal>181.0</kcal>
+<fett>8.0</fett>
+<gesfett>5.2</gesfett>
+<eiweiss>3.6</eiweiss>
+<kh>23.1</kh>
+<zucker>17.3</zucker>
+<salz>0.3</salz>
+<kj_100>504.0</kj_100>
+<kcal_100>120.0</kcal_100>
+<fett_100>5.3</fett_100>
+<gesfett_100>3.5</gesfett_100>
+<eiweiss_100>2.4</eiweiss_100>
+<kh_100>15.4</kh_100>
+<zucker_100>11.5</zucker_100>
+<salz_100>0.2</salz_100>
+<co2_einsparung></co2_einsparung>
+<h2o_wert></h2o_wert>
 <h2o_bewertung></h2o_bewertung>
 <tierwohl></tierwohl>
 <regenwald></regenwald>

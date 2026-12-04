@@ -791,8 +791,10 @@
 <kh_100>9.9</kh_100>
 <zucker_100>5.1</zucker_100>
 <salz_100>0.8</salz_100>
-<co2_einsparung></co2_einsparung>
-<h2o_wert></h2o_wert>
+<co2_wert>1810</co2_wert>
+<co2_bewertung></co2_bewertung>
+<co2_einsparung>7.00</co2_einsparung>
+<h2o_wert>36.53</h2o_wert>
 <h2o_bewertung></h2o_bewertung>
 <tierwohl></tierwohl>
 <regenwald></regenwald>
@@ -825,8 +827,10 @@
 <kh_100>2.4</kh_100>
 <zucker_100>0.8</zucker_100>
 <salz_100>0.9</salz_100>
-<co2_einsparung></co2_einsparung>
-<h2o_wert></h2o_wert>
+<co2_wert>245</co2_wert>
+<co2_bewertung></co2_bewertung>
+<co2_einsparung>60.00</co2_einsparung>
+<h2o_wert>3.40</h2o_wert>
 <h2o_bewertung></h2o_bewertung>
 <tierwohl></tierwohl>
 <regenwald></regenwald>
@@ -1013,7 +1017,7 @@
 <tag timestamp='1796338800'>
 <item language='de'>
 <category>Seezeit-Teller</category>
-<title>Cannelloni überbacken mit Ricotta-Spinatfüllung und Tomatensauce (25a,28,31,33) dazu Salat oder Dessert</title>
+<title>Cannelloni überbacken mit Ricotta-Spinatfüllung und Tomatensauce (25a,28,31,33) | dazu Salat oder Dessert</title>
 <description></description>
 <kennzeichnungen></kennzeichnungen>
 <beilagen></beilagen>
@@ -1039,10 +1043,8 @@
 <kh_100>10.2</kh_100>
 <zucker_100>1.9</zucker_100>
 <salz_100>1.0</salz_100>
-<co2_wert>1084</co2_wert>
-<co2_bewertung></co2_bewertung>
-<co2_einsparung>19.00</co2_einsparung>
-<h2o_wert>22.02</h2o_wert>
+<co2_einsparung></co2_einsparung>
+<h2o_wert></h2o_wert>
 <h2o_bewertung></h2o_bewertung>
 <tierwohl></tierwohl>
 <regenwald></regenwald>
@@ -1121,16 +1123,16 @@
 </item>
 <item language='de'>
 <category>Gemüse I</category>
-<title>Kohlrabirahmgemüse (8,31)</title>
+<title>Apfel-Rotkohl (3,9,19,36)</title>
 <description></description>
-<kennzeichnungen>8,31,51</kennzeichnungen>
+<kennzeichnungen>3,9,19,36</kennzeichnungen>
 <beilagen></beilagen>
 <preis1>0,90</preis1>
 <preis2>1,00</preis2>
 <preis3>1,30</preis3>
 <einheit></einheit>
 <color></color>
-<icons>51</icons>
+<icons></icons>
 <kj>498.2</kj>
 <kcal>119.0</kcal>
 <fett>6.4</fett>

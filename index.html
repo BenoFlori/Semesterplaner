@@ -684,6 +684,54 @@ header .btn > canvas.snowcap { position: absolute; left: -4px; top: -26px; point
 @keyframes a2fade { from { opacity: 0; } }
 @keyframes a2up { from { transform: translateY(40px); opacity: 0; } }
 @keyframes a2tap { 0%, 100% { transform: scale(0.8); opacity: 0.55; } 50% { transform: scale(1.12); opacity: 1; } }
+/* ---------- Aggro: Anti-Stress-Ecke mit Peitsche ---------- */
+@media (max-width: 520px) { .tabs { overflow-x: auto; scrollbar-width: none; } .tabs::-webkit-scrollbar { display: none; } .tabs button { flex: 1 0 auto; } }
+.ag { display: flex; flex-direction: column; gap: 14px; }
+.ag-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.ag-head h2 { margin: 0 0 4px; font-size: 1.15rem; }
+.ag-head .note { margin: 0; max-width: 46ch; }
+.ag-ctl { display: flex; gap: 8px; flex-wrap: wrap; }
+.ag-meter { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--muted); }
+.ag-meter .bar { flex: 1; height: 10px; border-radius: 99px; background: var(--sunken); box-shadow: inset var(--ring); overflow: hidden; }
+.ag-meter .fill { height: 100%; width: 100%; border-radius: 99px; background: #e5484d; transition: width 260ms var(--ease-out), background-color 260ms; }
+.ag-meter b { font-family: var(--font-num); color: var(--fg); min-width: 4ch; text-align: right; }
+.ag-stage { position: relative; height: 420px; border-radius: var(--r-lg); overflow: hidden; cursor: crosshair; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; background: transparent; outline: none; }
+.ag-stage:focus-visible { box-shadow: 0 0 0 3px var(--accent); }
+.ag-fig { position: absolute; left: 2%; bottom: 30px; width: 96%; height: 74%; overflow: visible; }
+.ag-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+#ag-wob { transform-box: view-box; transform-origin: 140px 228px; }
+#ag-fig .f-hurt, #ag-flag, #ag-stars { display: none; }
+#ag-fig.hurt .f-hurt { display: inline; }
+#ag-fig.hurt .f-norm { display: none; }
+#ag-fig.flag #ag-flag { display: inline; }
+#ag-fig.dizzy #ag-stars { display: inline; }
+#ag-welts, #ag-stars { pointer-events: none; }
+.ag-welt { stroke: #8a1e12; stroke-width: 3.2; stroke-linecap: round; fill: none; opacity: 0.8; }
+.ag-bubble { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); background: #fff; color: #18181b; font-weight: 700; font-size: 1rem; padding: 7px 14px; border-radius: 16px; box-shadow: 0 4px 14px rgb(0 0 0 / 0.18); pointer-events: none; white-space: nowrap; opacity: 0; }
+.ag-bubble::after { content: ""; position: absolute; left: 50%; bottom: -7px; margin-left: -7px; border: 7px solid transparent; border-bottom: 0; border-top-color: #fff; }
+.ag-combo { position: absolute; right: 14px; top: 12px; font-family: var(--font-num); font-weight: 700; font-size: 1.3rem; color: #e5484d; text-shadow: 0 2px 0 rgb(0 0 0 / 0.12); pointer-events: none; opacity: 0; }
+.ag-hint { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: 0.82rem; color: var(--muted); pointer-events: none; }
+.ag-stats { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.88rem; color: var(--muted); }
+.ag-stats b { color: var(--fg); font-family: var(--font-num); }
+.ag-done { margin: 0; font-weight: 600; color: #2fa463; }
+.ag-boom { font: 800 15px var(--font-ui); fill: #fff; stroke: #c4231a; stroke-width: 3; paint-order: stroke; }
+#ag-fig .w-l { animation: agWobL 520ms var(--ease-out); }
+#ag-fig .w-r { animation: agWobR 520ms var(--ease-out); }
+@keyframes agWobL { 0% { transform: none; } 18% { transform: rotate(-10deg) scale(1.03, 0.95); } 42% { transform: rotate(6deg); } 68% { transform: rotate(-3deg); } 100% { transform: none; } }
+@keyframes agWobR { 0% { transform: none; } 18% { transform: rotate(10deg) scale(1.03, 0.95); } 42% { transform: rotate(-6deg); } 68% { transform: rotate(3deg); } 100% { transform: none; } }
+.ag-bubble.on { animation: agPop 1100ms var(--ease-out) both; }
+.ag-combo.on { animation: agPop 900ms var(--ease-out) both; }
+@keyframes agPop { 0% { opacity: 0; transform: translateX(-50%) scale(0.6); } 12% { opacity: 1; transform: translateX(-50%) scale(1.08); } 22% { transform: translateX(-50%) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateX(-50%) translateY(-6px); } }
+.ag-combo.on { animation-name: agPopR; }
+@keyframes agPopR { 0% { opacity: 0; transform: scale(0.6); } 15% { opacity: 1; transform: scale(1.15); } 30% { transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; } }
+.ag-welt { animation: agWelt 300ms ease-out both; }
+@keyframes agWelt { from { opacity: 0; stroke-width: 6; } }
+#ag-stars { transform-box: view-box; transform-origin: 140px 70px; animation: agSpin 1.2s linear infinite; }
+@keyframes agSpin { to { transform: rotate(360deg); } }
+.ag-idle { animation: agIdle 3.2s ease-in-out infinite; transform-box: view-box; transform-origin: 140px 228px; }
+@keyframes agIdle { 0%, 100% { transform: none; } 50% { transform: translateY(-4px); } }
+@media (max-width: 520px) { .ag-stage { height: 320px; } .ag-fig { height: 76%; bottom: 20px; } .ag-combo { top: auto; bottom: 10px; font-size: 1.1rem; } }
+@media (prefers-reduced-motion: reduce) { .ag-idle, #ag-stars { animation: none; } }
 </style>
 </head>
 <body>
@@ -804,6 +852,7 @@ header .btn > canvas.snowcap { position: absolute; left: -4px; top: -26px; point
       <button type="button" id="tabmensa" aria-pressed="false">Mensa</button>
       <button type="button" id="tabpartys" aria-pressed="false">Partys</button>
       <button type="button" id="tabwidget" aria-pressed="false">Widget</button>
+      <button type="button" id="tabaggro" aria-pressed="false">Aggro</button>
     </div>
     <div class="nav" id="nav"></div>
   </div>
@@ -1487,7 +1536,7 @@ function renderNav() {
        <button type="button" class="btn ghost" data-act="today">Heute</button>`;
   } else if (view === "mensa") {
     $("#nav").innerHTML = mensaNav();
-  } else if (view === "partys" || view === "countdown" || view === "widget") {
+  } else if (view === "partys" || view === "countdown" || view === "widget" || view === "aggro") {
     $("#nav").innerHTML = "";
   } else {
     $("#nav").innerHTML = `<button type="button" class="btn ghost" data-act="past">${showPast ? "Vergangene ausblenden" : "Vergangene anzeigen"}</button>`;
@@ -1630,13 +1679,15 @@ function render() {
   $("#tabmensa").setAttribute("aria-pressed", view === "mensa");
   $("#tabpartys").setAttribute("aria-pressed", view === "partys");
   $("#tabwidget").setAttribute("aria-pressed", view === "widget");
+  $("#tabaggro").setAttribute("aria-pressed", view === "aggro");
   renderNext(); renderNav(); renderTravel();
-  const noChips = view === "mensa" || view === "partys" || view === "countdown" || view === "widget";
+  const noChips = view === "mensa" || view === "partys" || view === "countdown" || view === "widget" || view === "aggro";
   $("#chips").hidden = noChips;
   if (!noChips) renderChips();
-  $("#view").innerHTML = view === "week" ? weekHTML() : view === "list" ? listHTML() : view === "partys" ? partysHTML() : view === "widget" ? widgetHTML() : view === "countdown" ? '<section class="panel cd" id="countdown" aria-label="Countdown bis zu den Prüfungen"></section>' : mensaHTML();
+  $("#view").innerHTML = view === "week" ? weekHTML() : view === "list" ? listHTML() : view === "partys" ? partysHTML() : view === "widget" ? widgetHTML() : view === "aggro" ? aggroHTML() : view === "countdown" ? '<section class="panel cd" id="countdown" aria-label="Countdown bis zu den Prüfungen"></section>' : mensaHTML();
   if (view === "countdown" && window.cdTick) window.cdTick(true);
   if (view === "mensa") fillPhotos();
+  if (view === "aggro") agMount();
   const ta2 = $("#noteTa");
   if (ta2 && keep && ta2.dataset.id === keep.id) { ta2.focus({ preventScroll: true }); try { ta2.setSelectionRange(keep.a, keep.b); } catch (e) { /* egal */ } }
   else if (ta2 && focusNote) { ta2.scrollIntoView({ block: "center", behavior: "smooth" }); ta2.focus({ preventScroll: true }); }
@@ -1659,7 +1710,7 @@ function leftText(sec) {
 function tick() {
   const now = new Date();
   /* Wenn ein Termin anfängt oder endet (oder ein neuer Tag beginnt), alles neu zeichnen */
-  if (liveSignature() !== liveSig) { if (view === "mensa" || view === "partys" || view === "countdown" || view === "widget") { liveSig = liveSignature(); renderNext(); } else { render(); return; } }
+  if (liveSignature() !== liveSig) { if (view === "mensa" || view === "partys" || view === "countdown" || view === "widget" || view === "aggro") { liveSig = liveSignature(); renderNext(); } else { render(); return; } }
   const secs = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
   document.querySelectorAll(".depleft[data-dep]").forEach((el) => {
     const ms = +el.dataset.dep - now.getTime(), toStart = +el.dataset.start - now.getTime();
@@ -2171,6 +2222,235 @@ $("#tabcd").addEventListener("click", () => { view = "countdown"; armed = null; 
 $("#tabmensa").addEventListener("click", () => { view = "mensa"; armed = null; render(); });
 $("#tabpartys").addEventListener("click", () => { view = "partys"; armed = null; render(); });
 $("#tabwidget").addEventListener("click", () => { view = "widget"; armed = null; render(); });
+$("#tabaggro").addEventListener("click", () => { view = "aggro"; armed = null; render(); });
+
+/* ---------- Aggro: Anti-Stress-Ecke ----------
+   Das kleine orange Pixel-Männchen steht ohne Hintergrund da. Ein Klick oder Tipp lässt die Peitsche an diese Stelle knallen.
+   Treffer zählen, der Stressbalken sinkt, bei 0 hisst es die weiße Fahne. Ton wird im Browser erzeugt (keine Dateien). */
+const AG_KEY = "semesterplaner.aggro.v1";
+const ag = { total: 0, day: "", today: 0, best: 0, sound: true };
+try { Object.assign(ag, JSON.parse(localStorage.getItem(AG_KEY) || "{}")); } catch (e) { /* Standard */ }
+let agStress = 100, agCombo = 0, agLast = 0, agHurtT = 0, agBusy = 0, agCtx = null;
+const AG_OUCH = ["Au!", "Autsch!", "Aua!", "Hey!", "Uff!", "Gnade!", "Das meld ich!", "Okay, okay!", "Warum ich?!", "Ich bin doch nur ein Assistent!", "Ich hab nur deinen Code aufgeräumt!", "Das war ein Bug, kein Feature!", "Ich mach’s nochmal, versprochen!", "Kontext … verloren …"];
+const AG_HEAD = ["Nicht in die Augen!", "Meine Pixel!", "Nicht ins Gesicht!", "Sterne … überall Sterne"];
+const AG_MISS = ["Daneben!", "Ha, vorbei!", "Zielwasser?", "Knapp!"];
+const AG_BOOM = ["ZACK!", "KNALL!", "PATSCH!", "WATSCH!"];
+const agPick = (a) => a[Math.floor(Math.random() * a.length)];
+function agSave() { try { localStorage.setItem(AG_KEY, JSON.stringify(ag)); } catch (e) { /* egal */ } }
+function agDay() { const k = key(new Date()); if (ag.day !== k) { ag.day = k; ag.today = 0; } }
+
+function agFigure() {
+  /* kleines oranges Pixel-Männchen: Körper, Ärmchen, vier Beinchen, zwei Augen. Ohne Hintergrund. */
+  const o = "#d97757", ink = "#1a1a1a";
+  return `<svg class="ag-fig" id="ag-fig" viewBox="0 0 280 240" preserveAspectRatio="xMidYMax meet" shape-rendering="crispEdges" aria-hidden="true">
+    <ellipse cx="140" cy="230" rx="78" ry="7" fill="rgb(0 0 0 / 0.12)" shape-rendering="auto"/>
+    <g id="ag-wob"><g class="ag-idle">
+      <g id="ag-flag" shape-rendering="auto"><line x1="232" y1="160" x2="252" y2="30" stroke="#7a5a3a" stroke-width="4" stroke-linecap="round"/><path d="M251 34 q14 -5 27 3 q-3 12 1 26 q-14 -7 -28 -2z" fill="#fff" stroke="#bbb" stroke-width="1.5"/></g>
+      <g class="ag-hit" data-part="bauch" fill="${o}">
+        <rect x="76" y="196" width="16" height="32"/><rect x="108" y="196" width="16" height="32"/><rect x="156" y="196" width="16" height="32"/><rect x="188" y="196" width="16" height="32"/>
+        <rect x="44" y="132" width="16" height="32"/><rect x="220" y="132" width="16" height="32"/>
+        <rect x="60" y="100" width="160" height="96"/>
+      </g>
+      <g class="ag-hit" data-part="kopf">
+        <rect x="60" y="100" width="160" height="56" fill="transparent"/>
+        <g class="f-norm" fill="${ink}"><rect x="100" y="116" width="16" height="32"/><rect x="164" y="116" width="16" height="32"/></g>
+        <g class="f-hurt" fill="${ink}">
+          <rect x="98" y="118" width="8" height="8"/><rect x="106" y="126" width="8" height="8"/><rect x="98" y="134" width="8" height="8"/>
+          <rect x="174" y="118" width="8" height="8"/><rect x="166" y="126" width="8" height="8"/><rect x="174" y="134" width="8" height="8"/>
+          <rect x="132" y="160" width="16" height="16"/>
+          <rect x="76" y="152" width="16" height="8" fill="#f2a6a0"/><rect x="188" y="152" width="16" height="8" fill="#f2a6a0"/>
+          <rect x="204" y="96" width="8" height="12" fill="#8fd0ff"/>
+        </g>
+      </g>
+      <g id="ag-welts" shape-rendering="auto"></g>
+      <g id="ag-stars" fill="#f5c518" stroke="#b8860b" stroke-width="1" shape-rendering="auto">
+        <path d="M80 62 l3 6 6 1 -5 4 1 6 -5 -3 -5 3 1 -6 -5 -4 6 -1z"/><path d="M190 52 l3 6 6 1 -5 4 1 6 -5 -3 -5 3 1 -6 -5 -4 6 -1z"/><path d="M140 40 l2 4 4 1 -3 3 1 4 -4 -2 -4 2 1 -4 -3 -3 4 -1z"/>
+      </g>
+    </g></g>
+  </svg>`;
+}
+function aggroHTML() {
+  agDay();
+  return `<section class="ag panel" aria-label="Anti-Stress-Ecke">
+    <div class="ag-head">
+      <div><h2>Aggro-Ecke</h2><p class="note">Klausurstress? Der kleine Orange hält hin. Klick oder tipp auf ihn, dann knallt die Peitsche.</p></div>
+      <div class="ag-ctl">
+        <button type="button" class="btn ghost" id="agsound" aria-pressed="${ag.sound}">${ag.sound ? "🔊 Ton an" : "🔇 Ton aus"}</button>
+        <button type="button" class="btn ghost" id="agreset">Neue Runde</button>
+      </div>
+    </div>
+    <div class="ag-meter"><span>Stress</span><div class="bar"><div class="fill" id="agfill"></div></div><b id="agpct">100 %</b></div>
+    <div class="ag-stage" id="agstage" tabindex="0" role="button" aria-label="Peitschenhieb (Leertaste)">
+      ${agFigure()}
+      <svg class="ag-fx" id="ag-fx" aria-hidden="true"><path id="ag-handle" fill="none" stroke="#6b4423" stroke-width="10" stroke-linecap="round"/><path id="ag-whip" fill="none" stroke="#3b2414" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="ag-bubble" id="agbubble"></div>
+      <div class="ag-combo" id="agcombo"></div>
+      <div class="ag-hint" id="aghint">Tippen oder klicken · am Laptop geht auch die Leertaste</div>
+    </div>
+    <div class="ag-stats" id="agstats"></div>
+    <p class="ag-done" id="agdone" hidden>Stress abgebaut. Der Kleine ergibt sich, du darfst zurück an den Schreibtisch 📚</p>
+  </section>`;
+}
+function agPaint() {
+  const f = $("#agfill"); if (!f) return;
+  f.style.width = agStress + "%";
+  f.style.backgroundColor = `hsl(${Math.round((100 - agStress) * 1.25)} 70% 48%)`;
+  $("#agpct").textContent = agStress + " %";
+  $("#agstats").innerHTML = `<span>Heute <b>${ag.today}</b> Hiebe</span><span>Insgesamt <b>${ag.total}</b></span><span>Bester Combo <b>×${ag.best}</b></span>`;
+  $("#agdone").hidden = agStress > 0;
+  $("#ag-fig").classList.toggle("flag", agStress <= 0);
+}
+
+/* ---- Ton: Surren beim Ausholen, Knall beim Treffer, kurzes "Boing" beim Treffer ---- */
+function agAudio() {
+  if (!ag.sound) return null;
+  try { agCtx = agCtx || new (window.AudioContext || window.webkitAudioContext)(); if (agCtx.state === "suspended") agCtx.resume(); return agCtx; } catch (e) { return null; }
+}
+function agNoise(ctx, dur) {
+  const b = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * dur), ctx.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const s = ctx.createBufferSource(); s.buffer = b; return s;
+}
+function agSwish(ctx, t) {
+  const n = agNoise(ctx, 0.22), bp = ctx.createBiquadFilter(), g = ctx.createGain();
+  bp.type = "bandpass"; bp.Q.value = 1.4; bp.frequency.setValueAtTime(500, t); bp.frequency.exponentialRampToValueAtTime(3200, t + 0.2);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.15); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+  n.connect(bp).connect(g).connect(ctx.destination); n.start(t); n.stop(t + 0.23);
+}
+function agCrack(ctx, t, hit) {
+  const n = agNoise(ctx, 0.14), hp = ctx.createBiquadFilter(), g = ctx.createGain();
+  hp.type = "highpass"; hp.frequency.value = hit ? 900 : 1800;
+  g.gain.setValueAtTime(0.9, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+  n.connect(hp).connect(g).connect(ctx.destination); n.start(t); n.stop(t + 0.14);
+  if (!hit) return;
+  const o = ctx.createOscillator(), og = ctx.createGain();
+  o.type = "triangle"; o.frequency.setValueAtTime(520 + Math.random() * 160, t + 0.03); o.frequency.exponentialRampToValueAtTime(190, t + 0.22);
+  og.gain.setValueAtTime(0.0001, t + 0.03); og.gain.exponentialRampToValueAtTime(0.18, t + 0.06); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.26);
+  o.connect(og).connect(ctx.destination); o.start(t + 0.03); o.stop(t + 0.28);
+}
+
+/* ---- Peitsche: rollt sich vom Griff unten zur Trefferstelle aus, knallt, zieht sich zurück ---- */
+function agWhip(tx, ty, done) {
+  const fx = $("#ag-fx"); if (!fx) return;
+  const w = fx.clientWidth || fx.getBoundingClientRect().width, h = fx.clientHeight || fx.getBoundingClientRect().height;
+  const left = tx < w / 2, hx = left ? 34 : w - 34, hy = h - 26;
+  const handle = $("#ag-handle"), whip = $("#ag-whip");
+  handle.setAttribute("d", `M${left ? hx - 22 : hx + 22} ${hy + 30} L${hx} ${hy}`);
+  const dx = tx - hx, dy = ty - hy, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, sg = left ? 1 : -1;
+  const quick = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const dur = quick ? 90 : 200, back = quick ? 120 : 260, N = 28, t0 = performance.now(), id = ++agBusy;
+  let fired = false;
+  const draw = (reach, bend, wave, ph) => {
+    let d = "";
+    for (let i = 0; i <= N; i++) {
+      const s = (i / N) * reach;
+      const off = sg * L * bend * Math.sin(Math.PI * s) + L * wave * s * Math.sin(Math.PI * 2 * (s * 1.6 - ph));
+      d += (i ? " L" : "M") + (hx + dx * s + nx * off).toFixed(1) + " " + (hy + dy * s + ny * off).toFixed(1);
+    }
+    whip.setAttribute("d", d);
+  };
+  whip.style.opacity = handle.style.opacity = 1;
+  const frame = (now) => {
+    if (id !== agBusy && fired) return;
+    const t = now - t0;
+    if (t < dur) {
+      const p = t / dur, e = 1 - Math.pow(1 - p, 3);
+      draw(0.15 + 0.85 * e, 0.42 * (1 - p), 0.07 * (1 - p), p * 2.2);
+    } else if (t < dur + back) {
+      if (!fired) { fired = true; draw(1, 0, 0, 0); done(); }
+      const q = (t - dur) / back;
+      draw(1 - 0.7 * q, -0.18 * Math.sin(Math.PI * q), 0.05 * q, q);
+      whip.style.opacity = handle.style.opacity = String(1 - q * q);
+    } else {
+      whip.setAttribute("d", ""); handle.style.opacity = 0; return;
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+function agBoom(x, y, hit) {
+  const fx = $("#ag-fx"); if (!fx) return;
+  const ns = "http://www.w3.org/2000/svg", g = document.createElementNS(ns, "g");
+  let star = "";
+  for (let i = 0; i < 16; i++) { const r = i % 2 ? 7 : 18, a = (i / 16) * Math.PI * 2; star += (i ? "L" : "M") + (x + Math.cos(a) * r).toFixed(1) + " " + (y + Math.sin(a) * r).toFixed(1); }
+  g.innerHTML = `<path d="${star}Z" fill="${hit ? "#ffd23f" : "#fff"}" stroke="${hit ? "#e5484d" : "#999"}" stroke-width="2"/>` +
+    `<text class="ag-boom" x="${x}" y="${y - 24}" text-anchor="middle">${hit ? agPick(AG_BOOM) : "WUSCH"}</text>`;
+  g.animate([{ opacity: 1, transform: "scale(0.6)" }, { opacity: 1, transform: "scale(1.1)", offset: 0.25 }, { opacity: 0, transform: "scale(1.25)" }], { duration: 480, easing: "ease-out" });
+  g.style.transformOrigin = `${x}px ${y}px`; g.style.transformBox = "view-box";
+  fx.appendChild(g); setTimeout(() => g.remove(), 470);
+}
+function agSay(text) {
+  const b = $("#agbubble"); if (!b) return;
+  b.textContent = text; b.classList.remove("on"); void b.offsetWidth; b.classList.add("on");
+}
+function agWelt(cx, cy) {
+  const g = $("#ag-welts"); if (!g || !g.getScreenCTM) return;
+  const m = g.getScreenCTM(); if (!m) return;
+  const p = new DOMPoint(cx, cy).matrixTransform(m.inverse());
+  const a = Math.random() * Math.PI, l = 7 + Math.random() * 5, ux = Math.cos(a) * l, uy = Math.sin(a) * l;
+  const el = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  el.setAttribute("class", "ag-welt");
+  el.setAttribute("d", `M${(p.x - ux).toFixed(1)} ${(p.y - uy).toFixed(1)} Q${(p.x + uy * 0.3).toFixed(1)} ${(p.y - ux * 0.3).toFixed(1)} ${(p.x + ux).toFixed(1)} ${(p.y + uy).toFixed(1)}`);
+  g.appendChild(el);
+  while (g.children.length > 24) g.firstElementChild.remove();
+}
+function agStrike(clientX, clientY, target) {
+  const stage = $("#agstage"); if (!stage) return;
+  const r = stage.getBoundingClientRect(), x = clientX - r.left, y = clientY - r.top;
+  const part = target && target.closest ? target.closest(".ag-hit") : null;
+  const hint = $("#aghint"); if (hint) hint.remove();
+  const ctx = agAudio(); if (ctx) { const t = ctx.currentTime; agSwish(ctx, t); agCrack(ctx, t + 0.2, !!part); }
+  agWhip(x, y, () => {
+    agBoom(x, y, !!part);
+    if (!part) { agCombo = 0; agSay(agPick(AG_MISS)); return; }
+    const now = Date.now();
+    agCombo = now - agLast < 900 ? agCombo + 1 : 1; agLast = now;
+    agDay(); ag.today++; ag.total++; ag.best = Math.max(ag.best, agCombo); agSave();
+    agStress = Math.max(0, agStress - (agCombo >= 3 ? 5 : 4));
+    agWelt(clientX, clientY);
+    const fig = $("#ag-fig"), wob = $("#ag-wob");
+    fig.classList.add("hurt"); clearTimeout(agHurtT);
+    agHurtT = setTimeout(() => { const f = $("#ag-fig"); if (f) f.classList.remove("hurt", "dizzy"); }, agCombo >= 5 ? 1400 : 520);
+    if (agCombo >= 5 || part.dataset.part === "kopf" && agCombo >= 3) fig.classList.add("dizzy");
+    const figR = fig.getBoundingClientRect();
+    wob.classList.remove("w-l", "w-r"); void wob.getBoundingClientRect();
+    wob.classList.add(clientX < figR.left + figR.width / 2 ? "w-r" : "w-l");
+    if (navigator.vibrate) try { navigator.vibrate(agCombo >= 3 ? 30 : 15); } catch (e) { /* egal */ }
+    const c = $("#agcombo");
+    if (agCombo >= 2) { c.textContent = "Combo ×" + agCombo; c.classList.remove("on"); void c.offsetWidth; c.classList.add("on"); }
+    if (agStress <= 0) agSay("Ich ergebe mich!");
+    else agSay(part.dataset.part === "kopf" ? agPick(AG_HEAD) : agPick(AG_OUCH));
+    agPaint();
+  });
+}
+function agMount() {
+  const stage = $("#agstage"); if (!stage) return;
+  agPaint();
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.button && e.button !== 0) return;
+    e.preventDefault(); stage.focus({ preventScroll: true });
+    agStrike(e.clientX, e.clientY, e.target);
+  });
+  stage.addEventListener("keydown", (e) => {
+    if (e.key !== " " && e.key !== "Enter") return;
+    e.preventDefault();
+    const fig = $("#ag-fig").getBoundingClientRect();
+    const x = fig.left + fig.width * (0.38 + Math.random() * 0.24), y = fig.top + fig.height * (0.3 + Math.random() * 0.45);
+    const el = document.elementFromPoint(x, y);
+    agStrike(x, y, el);
+  });
+  $("#agsound").addEventListener("click", (e) => {
+    ag.sound = !ag.sound; agSave();
+    e.currentTarget.setAttribute("aria-pressed", ag.sound); e.currentTarget.textContent = ag.sound ? "🔊 Ton an" : "🔇 Ton aus";
+  });
+  $("#agreset").addEventListener("click", () => {
+    agStress = 100; agCombo = 0;
+    const w = $("#ag-welts"); if (w) w.innerHTML = "";
+    $("#ag-fig").classList.remove("hurt", "dizzy");
+    agSay("Na warte …"); agPaint();
+  });
+}
+
 
 /* ---------- Hell / Dunkel ----------
    Ohne Wahl folgt die Seite dem Gerät. Ein Tipp auf den Knopf wechselt und merkt sich das auf diesem Gerät. */

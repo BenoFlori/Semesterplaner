@@ -753,8 +753,10 @@
 <kh_100>11.0</kh_100>
 <zucker_100>10.8</zucker_100>
 <salz_100>0.1</salz_100>
-<co2_einsparung></co2_einsparung>
-<h2o_wert></h2o_wert>
+<co2_wert>309</co2_wert>
+<co2_bewertung></co2_bewertung>
+<co2_einsparung>14.00</co2_einsparung>
+<h2o_wert>15.05</h2o_wert>
 <h2o_bewertung></h2o_bewertung>
 <tierwohl></tierwohl>
 <regenwald></regenwald>
@@ -825,10 +827,8 @@
 <kh_100>3.4</kh_100>
 <zucker_100>1.2</zucker_100>
 <salz_100>0.6</salz_100>
-<co2_wert>928</co2_wert>
-<co2_bewertung></co2_bewertung>
-<co2_einsparung>1.00</co2_einsparung>
-<h2o_wert>25.61</h2o_wert>
+<co2_einsparung></co2_einsparung>
+<h2o_wert></h2o_wert>
 <h2o_bewertung></h2o_bewertung>
 <tierwohl></tierwohl>
 <regenwald></regenwald>

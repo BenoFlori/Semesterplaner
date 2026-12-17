@@ -965,36 +965,34 @@
 </item>
 <item language='de'>
 <category>Dessert I</category>
-<title>Bayrisch Creme mit roter Grütze (28,31)</title>
+<title>Himbeerquark (31)</title>
 <description></description>
-<kennzeichnungen>28,31,51</kennzeichnungen>
+<kennzeichnungen>31</kennzeichnungen>
 <beilagen></beilagen>
 <preis1>0,90</preis1>
 <preis2>1,00</preis2>
 <preis3>1,30</preis3>
 <einheit></einheit>
 <color></color>
-<icons>51</icons>
-<kj>600.6</kj>
-<kcal>143.0</kcal>
-<fett>5.4</fett>
-<gesfett>3.7</gesfett>
-<eiweiss>1.8</eiweiss>
-<kh>21.3</kh>
-<zucker>16.5</zucker>
+<icons></icons>
+<kj>381.7</kj>
+<kcal>91.0</kcal>
+<fett>0.5</fett>
+<gesfett>0.3</gesfett>
+<eiweiss>11.5</eiweiss>
+<kh>9.9</kh>
+<zucker>9.9</zucker>
 <salz>0.1</salz>
-<kj_100>462.0</kj_100>
-<kcal_100>110.0</kcal_100>
-<fett_100>4.1</fett_100>
-<gesfett_100>2.9</gesfett_100>
-<eiweiss_100>1.4</eiweiss_100>
-<kh_100>16.4</kh_100>
-<zucker_100>12.7</zucker_100>
+<kj_100>254.0</kj_100>
+<kcal_100>61.0</kcal_100>
+<fett_100>0.3</fett_100>
+<gesfett_100>0.2</gesfett_100>
+<eiweiss_100>7.7</eiweiss_100>
+<kh_100>6.6</kh_100>
+<zucker_100>6.6</zucker_100>
 <salz_100>0.1</salz_100>
-<co2_wert>327</co2_wert>
-<co2_bewertung></co2_bewertung>
-<co2_einsparung>24.00</co2_einsparung>
-<h2o_wert>6.90</h2o_wert>
+<co2_einsparung></co2_einsparung>
+<h2o_wert></h2o_wert>
 <h2o_bewertung></h2o_bewertung>
 <tierwohl></tierwohl>
 <regenwald></regenwald>
